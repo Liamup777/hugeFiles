@@ -1,0 +1,1403 @@
+============================================================
+Starting PD-Mixed vLLM service...
+Working directory: /tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0
+============================================================
+Service process launched with PID: 1006030; waiting for readiness checks
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(APIServer pid=1006035) INFO 12-05 18:44:47 [startup.py:38] 
+(APIServer pid=1006035) INFO 12-05 18:44:47 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=1006035) INFO 12-05 18:44:47 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.34.0
+(APIServer pid=1006035) INFO 12-05 18:44:47 [startup.py:38]   █▄█▀ █     █     █     █  model   /mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/
+(APIServer pid=1006035) INFO 12-05 18:44:47 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1006035) INFO 12-05 18:44:47 [startup.py:38] 
+(APIServer pid=1006035) INFO 12-05 18:44:47 [startup.py:96] non-default args: {'model_tag': '/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/', 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen3_coder', 'host': '0.0.0.0', 'port': 30160, 'model': '/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/', 'trust_remote_code': True, 'seed': 1024, 'allowed_local_media_path': '/', 'max_model_len': 262144, 'quantization': 'ascend', 'enforce_eager': True, 'served_model_name': ['qwen3.5-w4'], 'reasoning_parser': 'qwen3', 'distributed_executor_backend': 'mp', 'tensor_parallel_size': 8, 'data_parallel_size_local': 1, 'data_parallel_address': '141.61.45.106', 'data_parallel_rpc_port': 12321, 'enable_expert_parallel': True, 'enable_eplb': True, 'eplb_config': EPLBConfig(window_size=300, step_interval=400, num_redundant_experts=8, log_balancedness=False, log_balancedness_interval=1, use_async=True, policy='stair', communicator=None, enable_migration_batching=False), 'gpu_memory_utilization': 0.95, 'kv_cache_dtype': 'mxfp8', 'enable_prefix_caching': False, 'mamba_ssm_cache_dtype': 'bfloat16', 'mm_processor_cache_gb': 0.0, 'mm_encoder_tp_mode': 'data', 'max_num_batched_tokens': 20480, 'max_num_seqs': 64, 'disable_hybrid_kv_cache_manager': False, 'async_scheduling': True, 'speculative_config': {'method': 'qwen3_5_mtp', 'num_speculative_tokens': 3, 'enforce_eager': True}, 'additional_config': {'enable_flashcomm1': True, 'ascend_compilation_config': {'enable_npugraph_ex': False, 'enable_static_kernel': False}, 'weight_nz_mode': 1, 'enable_cpu_binding': True, 'enable_fused_mc2': 0, 'enable_prefill_mc2': False, 'enable_shared_expert_dp': True, 'multistream_overlap_shared_expert': False, 'scheduler_config': {'recompute_scheduler_enable': False}}}
+(APIServer pid=1006035) INFO 12-05 18:44:47 [model.py:761] Resolved architecture: Qwen3_5MoeForConditionalGeneration
+(APIServer pid=1006035) INFO 12-05 18:44:47 [model.py:2214] Using max model len 262144
+[fastokens] patch_transformers: successfully patched transformers v5.19.0
+(APIServer pid=1006035) INFO 12-05 18:44:50 [cache.py:519] Using mxfp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(APIServer pid=1006035) INFO 12-05 18:44:50 [patch_eplb.py:260] Ascend EPLB provisionally selected hixl (official binding); pending group-wide consensus at worker init.
+(APIServer pid=1006035) WARNING 12-05 18:44:50 [speculative.py:1376] method `qwen3_5_mtp` is deprecated and replaced with mtp.
+(APIServer pid=1006035) INFO 12-05 18:44:50 [model.py:761] Resolved architecture: Qwen3_5MoeMTP
+(APIServer pid=1006035) INFO 12-05 18:44:50 [model.py:2214] Using max model len 262144
+(APIServer pid=1006035) INFO 12-05 18:44:50 [model.py:1041] Disabled mm_prefix attention mode because multimodal inputs are configuration-disabled. Attention backends without mm_prefix support may now be selected.
+(APIServer pid=1006035) WARNING 12-05 18:44:50 [config.py:94] Enabling num_speculative_tokens > 1 will run multiple times of forward on same MTP layer,which may result in lower acceptance rate
+(APIServer pid=1006035) INFO 12-05 18:44:51 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=20480.
+(APIServer pid=1006035) WARNING 12-05 18:44:51 [config.py:1311] Qwen3.5 model specifies mamba_ssm_dtype='float32' in its config, but --mamba-ssm-cache-dtype='bfloat16' was passed. Using the user-specified value.
+(APIServer pid=1006035) WARNING 12-05 18:44:52 [vllm.py:1709] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(APIServer pid=1006035) WARNING 12-05 18:44:52 [vllm.py:1733] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(APIServer pid=1006035) INFO 12-05 18:44:52 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(APIServer pid=1006035) INFO 12-05 18:44:52 [vllm.py:1917] Cudagraph is disabled under eager mode
+(APIServer pid=1006035) WARNING 12-05 18:44:52 [platform.py:1119] GPU-specific parameter is not supported on Ascend. parameter=disable_cascade_attn, value=True, action: resetting to False.
+(APIServer pid=1006035) WARNING 12-05 18:44:52 [platform.py:1178] Speculative quantization is set but Ascend automatically uses the main model's quantization method. parameter=quantization, action: resetting to None. 
+INFO 12-05 18:44:52 [config.py:641] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-05 18:44:52 [config.py:548] [vllm-ascend] [observability] - [runtime_config] path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json explicit_path=False report_dir=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/report hot_reload=False persisted=False
+INFO 12-05 18:44:52 [config.py:562] [vllm-ascend] [observability] - [runtime_config] hot-reload disabled (set additional_config.runtime_config_hot_reload=true to enable; dump.manual_dump also requires hot-reload)
+INFO 12-05 18:44:52 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(APIServer pid=1006035) INFO 12-05 18:44:52 [ascend_config.py:866] FlashComm1 is enabled.
+(APIServer pid=1006035) INFO 12-05 18:44:53 [platform.py:1660] Compilation disabled, using eager mode by default
+(APIServer pid=1006035) INFO 12-05 18:44:53 [platform.py:2110] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(APIServer pid=1006035) INFO 12-05 18:44:53 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=1006035) INFO 12-05 18:45:14 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+/usr/local/python3.12.13/lib/python3.12/site-packages/fla_npu_opp_env.py:149: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+/usr/local/python3.12.13/lib/python3.12/site-packages/fla_npu_opp_env.py:149: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+INFO 12-05 18:45:24 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(EngineCore pid=1018926) INFO 12-05 18:45:24 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(EngineCore pid=1018926) INFO 12-05 18:45:24 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(EngineCore pid=1018926) INFO 12-05 18:45:24 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(EngineCore pid=1018926) INFO 12-05 18:45:24 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/', speculative_config=SpeculativeConfig(method='mtp', model='/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/', num_spec_tokens=3), tokenizer='/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=262144, download_dir=None, load_format=auto, tensor_parallel_size=8, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=True, quantization=ascend, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=mxfp8, device_config=npu, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='qwen3', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=1024, served_model_name=qwen3.5-w4, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'vllm_ascend.compilation.compiler_interface.AscendCompiler', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [20480], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=1018926) INFO 12-05 18:45:24 [multiproc_executor.py:191] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=141.61.45.106 (local), world_size=8, local_world_size=8
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+(VllmWorker-0 pid=1021901) INFO 12-05 18:45:36 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(VllmWorker-0 pid=1021901) INFO 12-05 18:45:36 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(VllmWorker-0 pid=1021901) INFO 12-05 18:45:36 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:207: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+(VllmWorker-5 pid=1022119) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(VllmWorker-5 pid=1022119) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(VllmWorker-5 pid=1022119) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(VllmWorker-4 pid=1022062) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(VllmWorker-4 pid=1022062) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(VllmWorker-4 pid=1022062) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(VllmWorker-1 pid=1021907) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(VllmWorker-1 pid=1021907) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(VllmWorker-1 pid=1021907) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(VllmWorker-3 pid=1022063) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(VllmWorker-3 pid=1022063) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(VllmWorker-3 pid=1022063) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(VllmWorker-0 pid=1021901) WARNING 12-05 18:45:37 [cache.py:143] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(VllmWorker-2 pid=1021905) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(VllmWorker-2 pid=1021905) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(VllmWorker-6 pid=1022132) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(VllmWorker-6 pid=1022132) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(VllmWorker-2 pid=1021905) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(VllmWorker-6 pid=1022132) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(VllmWorker-7 pid=1022135) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(VllmWorker-7 pid=1022135) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(VllmWorker-7 pid=1022135) INFO 12-05 18:45:37 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:207: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:207: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:207: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:207: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:207: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:207: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+(VllmWorker-5 pid=1022119) WARNING 12-05 18:45:38 [cache.py:143] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+/vllm-workspace/vllm/vllm/triton_utils/dispatcher.py:207: FutureWarning: `torch.distributed.reduce_op` is deprecated, please use `torch.distributed.ReduceOp` instead
+  instance_dict = vars(value)
+(VllmWorker-4 pid=1022062) WARNING 12-05 18:45:38 [cache.py:143] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(VllmWorker-1 pid=1021907) WARNING 12-05 18:45:38 [cache.py:143] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(VllmWorker-3 pid=1022063) WARNING 12-05 18:45:38 [cache.py:143] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(VllmWorker-6 pid=1022132) WARNING 12-05 18:45:38 [cache.py:143] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(VllmWorker-2 pid=1021905) WARNING 12-05 18:45:38 [cache.py:143] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(VllmWorker-7 pid=1022135) WARNING 12-05 18:45:38 [cache.py:143] The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+[W1205 18:45:39.829248190 OptionRegister.cpp:95] Warning: Current device only support allow_internal_format=False, the requested value True is invalid and has been reverted to False. (function operator())
+INFO 12-05 18:45:39 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(VllmWorker-0 pid=1021901) INFO 12-05 18:45:39 [ascend_config.py:866] FlashComm1 is enabled.
+[W1205 18:45:40.442542220 OptionRegister.cpp:95] Warning: Current device only support allow_internal_format=False, the requested value True is invalid and has been reverted to False. (function operator())
+[W1205 18:45:40.454356190 OptionRegister.cpp:95] Warning: Current device only support allow_internal_format=False, the requested value True is invalid and has been reverted to False. (function operator())
+[W1205 18:45:40.496972430 OptionRegister.cpp:95] Warning: Current device only support allow_internal_format=False, the requested value True is invalid and has been reverted to False. (function operator())
+INFO 12-05 18:45:40 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(VllmWorker-5 pid=1022119) INFO 12-05 18:45:40 [ascend_config.py:866] FlashComm1 is enabled.
+INFO 12-05 18:45:40 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(VllmWorker-4 pid=1022062) INFO 12-05 18:45:40 [ascend_config.py:866] FlashComm1 is enabled.
+INFO 12-05 18:45:40 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(VllmWorker-1 pid=1021907) INFO 12-05 18:45:40 [ascend_config.py:866] FlashComm1 is enabled.
+[W1205 18:45:40.651287400 OptionRegister.cpp:95] Warning: Current device only support allow_internal_format=False, the requested value True is invalid and has been reverted to False. (function operator())
+INFO 12-05 18:45:40 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(VllmWorker-3 pid=1022063) INFO 12-05 18:45:40 [ascend_config.py:866] FlashComm1 is enabled.
+[W1205 18:45:40.830476670 OptionRegister.cpp:95] Warning: Current device only support allow_internal_format=False, the requested value True is invalid and has been reverted to False. (function operator())
+[W1205 18:45:40.872858390 OptionRegister.cpp:95] Warning: Current device only support allow_internal_format=False, the requested value True is invalid and has been reverted to False. (function operator())
+[W1205 18:45:40.956795640 OptionRegister.cpp:95] Warning: Current device only support allow_internal_format=False, the requested value True is invalid and has been reverted to False. (function operator())
+INFO 12-05 18:45:40 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(VllmWorker-2 pid=1021905) INFO 12-05 18:45:40 [ascend_config.py:866] FlashComm1 is enabled.
+INFO 12-05 18:45:40 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(VllmWorker-7 pid=1022135) INFO 12-05 18:45:40 [ascend_config.py:866] FlashComm1 is enabled.
+INFO 12-05 18:45:40 [logger.py:158] [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+(VllmWorker-6 pid=1022132) INFO 12-05 18:45:40 [ascend_config.py:866] FlashComm1 is enabled.
+(Worker pid=1021901) INFO 12-05 18:45:41 [parallel_state.py:1935] world_size=8 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_c8334bcb7e694b75acc631f34efe3f4a backend=hccl
+(Worker pid=1022062) INFO 12-05 18:45:42 [parallel_state.py:1935] world_size=8 rank=4 local_rank=4 distributed_init_method=file:///tmp/vllm_dist_c8334bcb7e694b75acc631f34efe3f4a backend=hccl
+(Worker pid=1022119) INFO 12-05 18:45:42 [parallel_state.py:1935] world_size=8 rank=5 local_rank=5 distributed_init_method=file:///tmp/vllm_dist_c8334bcb7e694b75acc631f34efe3f4a backend=hccl
+(Worker pid=1021907) INFO 12-05 18:45:42 [parallel_state.py:1935] world_size=8 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_c8334bcb7e694b75acc631f34efe3f4a backend=hccl
+(Worker pid=1022063) INFO 12-05 18:45:42 [parallel_state.py:1935] world_size=8 rank=3 local_rank=3 distributed_init_method=file:///tmp/vllm_dist_c8334bcb7e694b75acc631f34efe3f4a backend=hccl
+(Worker pid=1021905) INFO 12-05 18:45:42 [parallel_state.py:1935] world_size=8 rank=2 local_rank=2 distributed_init_method=file:///tmp/vllm_dist_c8334bcb7e694b75acc631f34efe3f4a backend=hccl
+(Worker pid=1022135) INFO 12-05 18:45:42 [parallel_state.py:1935] world_size=8 rank=7 local_rank=7 distributed_init_method=file:///tmp/vllm_dist_c8334bcb7e694b75acc631f34efe3f4a backend=hccl
+(Worker pid=1022132) INFO 12-05 18:45:42 [parallel_state.py:1935] world_size=8 rank=6 local_rank=6 distributed_init_method=file:///tmp/vllm_dist_c8334bcb7e694b75acc631f34efe3f4a backend=hccl
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+(Worker pid=1021901) INFO 12-05 18:45:43 [parallel_state.py:2394] rank 0 in world size 8 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank 0
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 7 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+(Worker pid=1021901) INFO 12-05 18:45:43 [worker.py:677] Static kernel compilation is disabled. SuperKernel is disabled.
+(Worker pid=1021901) INFO 12-05 18:45:43 [utils.py:180] Wrapping torch.cuda with torch.npu.
+(Worker pid=1021901) INFO 12-05 18:45:43 [patch_eplb.py:246] Ascend EPLB selected hixl: every EPLB rank resolved the official binding.
+(Worker pid=1022135) INFO 12-05 18:45:43 [patch_eplb.py:246] Ascend EPLB selected hixl: every EPLB rank resolved the official binding.
+(Worker pid=1022119) INFO 12-05 18:45:43 [patch_eplb.py:246] Ascend EPLB selected hixl: every EPLB rank resolved the official binding.
+(Worker pid=1022132) INFO 12-05 18:45:43 [patch_eplb.py:246] Ascend EPLB selected hixl: every EPLB rank resolved the official binding.
+(Worker pid=1022063) INFO 12-05 18:45:43 [patch_eplb.py:246] Ascend EPLB selected hixl: every EPLB rank resolved the official binding.
+(Worker pid=1022062) INFO 12-05 18:45:43 [patch_eplb.py:246] Ascend EPLB selected hixl: every EPLB rank resolved the official binding.
+(Worker pid=1021905) INFO 12-05 18:45:43 [patch_eplb.py:246] Ascend EPLB selected hixl: every EPLB rank resolved the official binding.
+(Worker pid=1021907) INFO 12-05 18:45:43 [patch_eplb.py:246] Ascend EPLB selected hixl: every EPLB rank resolved the official binding.
+(Worker pid=1021905) INFO 12-05 18:45:43 [cache.py:519] Using mxfp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(Worker pid=1022135) INFO 12-05 18:45:43 [cache.py:519] Using mxfp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(Worker pid=1022062) INFO 12-05 18:45:43 [cache.py:519] Using mxfp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(Worker pid=1021901) INFO 12-05 18:45:43 [cache.py:519] Using mxfp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(Worker pid=1022119) INFO 12-05 18:45:43 [cache.py:519] Using mxfp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(Worker pid=1021907) INFO 12-05 18:45:43 [cache.py:519] Using mxfp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(Worker pid=1021901) WARNING 12-05 18:45:43 [vllm.py:1709] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(Worker pid=1021905) INFO 12-05 18:45:43 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(Worker pid=1021901) WARNING 12-05 18:45:43 [vllm.py:1733] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(Worker pid=1022135) INFO 12-05 18:45:43 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(Worker pid=1022132) INFO 12-05 18:45:43 [cache.py:519] Using mxfp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(Worker pid=1022062) INFO 12-05 18:45:43 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(Worker pid=1022119) INFO 12-05 18:45:43 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(Worker pid=1021907) INFO 12-05 18:45:43 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(Worker pid=1021901) INFO 12-05 18:45:43 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(Worker pid=1021901) INFO 12-05 18:45:43 [vllm.py:1917] Cudagraph is disabled under eager mode
+(Worker pid=1022063) INFO 12-05 18:45:43 [cache.py:519] Using mxfp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+INFO 12-05 18:45:43 [config.py:641] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-05 18:45:43 [config.py:641] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+(Worker pid=1022132) INFO 12-05 18:45:43 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+INFO 12-05 18:45:43 [config.py:548] [vllm-ascend] [observability] - [runtime_config] path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json explicit_path=False report_dir=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/report hot_reload=False persisted=False
+INFO 12-05 18:45:43 [config.py:548] [vllm-ascend] [observability] - [runtime_config] path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json explicit_path=False report_dir=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/report hot_reload=False persisted=False
+INFO 12-05 18:45:43 [config.py:641] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-05 18:45:43 [config.py:641] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-05 18:45:43 [config.py:641] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-05 18:45:43 [config.py:548] [vllm-ascend] [observability] - [runtime_config] path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json explicit_path=False report_dir=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/report hot_reload=False persisted=False
+INFO 12-05 18:45:43 [config.py:548] [vllm-ascend] [observability] - [runtime_config] path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json explicit_path=False report_dir=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/report hot_reload=False persisted=False
+INFO 12-05 18:45:43 [config.py:641] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-05 18:45:43 [config.py:548] [vllm-ascend] [observability] - [runtime_config] path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json explicit_path=False report_dir=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/report hot_reload=False persisted=False
+INFO 12-05 18:45:43 [config.py:548] [vllm-ascend] [observability] - [runtime_config] path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json explicit_path=False report_dir=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/report hot_reload=False persisted=False
+(Worker pid=1022063) INFO 12-05 18:45:43 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+INFO 12-05 18:45:43 [config.py:641] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-05 18:45:43 [config.py:548] [vllm-ascend] [observability] - [runtime_config] path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json explicit_path=False report_dir=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/report hot_reload=False persisted=False
+INFO 12-05 18:45:43 [config.py:641] [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+INFO 12-05 18:45:43 [config.py:548] [vllm-ascend] [observability] - [runtime_config] path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json explicit_path=False report_dir=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/report hot_reload=False persisted=False
+(Worker pid=1022135) INFO 12-05 18:45:43 [platform.py:1660] Compilation disabled, using eager mode by default
+(Worker pid=1022135) INFO 12-05 18:45:43 [platform.py:2110] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+INFO 12-05 18:45:43 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+INFO 12-05 18:45:43 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+(Worker pid=1022062) INFO 12-05 18:45:43 [platform.py:1660] Compilation disabled, using eager mode by default
+(Worker pid=1022119) INFO 12-05 18:45:43 [platform.py:1660] Compilation disabled, using eager mode by default
+(Worker pid=1022062) INFO 12-05 18:45:43 [platform.py:2110] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(Worker pid=1022119) INFO 12-05 18:45:43 [platform.py:2110] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(Worker pid=1021901) INFO 12-05 18:45:43 [platform.py:1660] Compilation disabled, using eager mode by default
+INFO 12-05 18:45:43 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+INFO 12-05 18:45:43 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+(Worker pid=1021901) INFO 12-05 18:45:43 [platform.py:2110] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+INFO 12-05 18:45:43 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+(Worker pid=1022132) INFO 12-05 18:45:43 [platform.py:1660] Compilation disabled, using eager mode by default
+INFO 12-05 18:45:43 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+(Worker pid=1021901) INFO 12-05 18:45:43 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(Worker pid=1021907) INFO 12-05 18:45:43 [platform.py:1660] Compilation disabled, using eager mode by default
+(Worker pid=1022132) INFO 12-05 18:45:43 [platform.py:2110] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(Worker pid=1022063) INFO 12-05 18:45:43 [platform.py:1660] Compilation disabled, using eager mode by default
+(Worker pid=1021907) INFO 12-05 18:45:43 [platform.py:2110] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+INFO 12-05 18:45:43 [config.py:732] [vllm-ascend] [observability] - [runtime_config] worker leader persisted path=/tmp/inference/d9a0009d-681c-40a2-a0f6-d241de537da0/mixed_single0_0/runtime/config/runtime_config.json explicit_path=False (overwrote)
+(Worker pid=1022063) INFO 12-05 18:45:43 [platform.py:2110] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+INFO 12-05 18:45:43 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+INFO 12-05 18:45:43 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+INFO 12-05 18:45:43 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+(Worker pid=1021905) INFO 12-05 18:45:43 [platform.py:1660] Compilation disabled, using eager mode by default
+INFO 12-05 18:45:43 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+INFO 12-05 18:45:43 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+INFO 12-05 18:45:43 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+(Worker pid=1021905) INFO 12-05 18:45:43 [platform.py:2110] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+INFO 12-05 18:45:43 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+INFO 12-05 18:45:43 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+INFO 12-05 18:45:43 [queue.py:78] [vllm-ascend] [observability] - [runtime_guard] action worker started name=runtime-guard-actions maxsize=64
+INFO 12-05 18:45:43 [bus_worker.py:109] [vllm-ascend] [observability] - [runtime_guard] bus worker started name=runtime-guard-bus
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:44 [model_runner.py:412] Loading model from scratch...
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:45 [modelslim_config.py:605] Applied hf_to_vllm_mapper to quant_description keys
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:45 [modelslim_config.py:605] Applied hf_to_vllm_mapper to quant_description keys
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:45 [modelslim_config.py:605] Applied hf_to_vllm_mapper to quant_description keys
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:45 [modelslim_config.py:605] Applied hf_to_vllm_mapper to quant_description keys
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:45 [modelslim_config.py:605] Applied hf_to_vllm_mapper to quant_description keys
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:45 [modelslim_config.py:605] Applied hf_to_vllm_mapper to quant_description keys
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:45 [modelslim_config.py:605] Applied hf_to_vllm_mapper to quant_description keys
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:45 [modelslim_config.py:605] Applied hf_to_vllm_mapper to quant_description keys
+[fastokens] patch_transformers: successfully patched transformers v5.19.0
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:49 [interface.py:439] Using default backend AttentionBackendEnum.TORCH_SDPA for vit attention
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:49 [mm_encoder_attention.py:372] Using AttentionBackendEnum.TORCH_SDPA for MMEncoderAttention.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:49 [qwen_gdn_linear_attn.py:379] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128).
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:49 [qwen_gdn_linear_attn.py:891] GDN spec decode kernel: cuda
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:49 [expert_map_manager.py:250] [EP Rank 0/8] Expert parallelism is enabled. Expert placement strategy: linear. Local/global number of experts: 65/520. Experts local to global index map: 0->0, 1->1, 2->2, 3->3, 4->4, 5->5, 6->6, 7->7, 8->8, 9->9, 10->10, 11->11, 12->12, 13->13, 14->14, 15->15, 16->16, 17->17, 18->18, 19->19, 20->20, 21->21, 22->22, 23->23, 24->24, 25->25, 26->26, 27->27, 28->28, 29->29, 30->30, 31->31, 32->32, 33->33, 34->34, 35->35, 36->36, 37->37, 38->38, 39->39, 40->40, 41->41, 42->42, 43->43, 44->44, 45->45, 46->46, 47->47, 48->48, 49->49, 50->50, 51->51, 52->52, 53->53, 54->54, 55->55, 56->56, 57->57, 58->58, 59->59, 60->60, 61->61, 62->62, 63->63, 64->64.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:49 [modelslim_config.py:483] Using the vLLM Ascend modelslim Quantization now!
+[fastokens] patch_transformers: successfully patched transformers v5.19.0
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:51 [platform.py:2348] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+[fastokens] patch_transformers: successfully patched transformers v5.19.0
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:51 [platform.py:2348] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+[fastokens] patch_transformers: successfully patched transformers v5.19.0
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:51 [platform.py:2348] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+[fastokens] patch_transformers: successfully patched transformers v5.19.0
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:51 [platform.py:2348] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+[fastokens] patch_transformers: successfully patched transformers v5.19.0
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:51 [platform.py:2348] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+[fastokens] patch_transformers: successfully patched transformers v5.19.0
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:51 [platform.py:2348] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+[fastokens] patch_transformers: successfully patched transformers v5.19.0
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:51 [platform.py:2348] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:51 [platform.py:2348] FA3 will not be enabled when rl_config.enable_training_consistency is false. Note that Ascend NPU will use its registered plugin backend instead.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:51 [modelslim_config.py:947] [quantization] C8 MXFP8 KV cache enabled (--kv-cache-dtype mxfp8).
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:53 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:53 [base_loader.py:95] Initializing model took 9.442868 seconds
+(Worker_TP0_EP0 pid=1021901) WARNING 12-05 18:45:53 [modelslim_config.py:622] [quantization] fa_quant_type=FAKQuant is declared alongside an MXFP8 KV cache; ignoring FAKQuant.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:53 [weight_utils.py:1154] Filesystem type for checkpoints: NFS. Checkpoint size: 221.70 GiB. Available RAM: 536.35 GiB.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:53 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+Loading safetensors checkpoint shards:   0% Completed | 0/56 [00:00<?, ?it/s]
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:53 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:53 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:53 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:53 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:53 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:53 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/7)
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/7)
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/7)
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 20% (2/7)
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/7)
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 30% (3/7)
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 40% (4/7)
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 20% (2/7)
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 30% (3/7)
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/7)
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:54 [weight_utils.py:1087] Prefetching checkpoint files: 40% (4/7)
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 20% (2/7)
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 50% (5/7)
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 30% (3/7)
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/7)
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 20% (2/7)
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/7)
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 60% (6/7)
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 70% (7/7)
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:45:55 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 1.73s
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 20% (2/7)
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 30% (3/7)
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 40% (4/7)
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/7)
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 30% (3/7)
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 40% (4/7)
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 20% (2/7)
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 20% (2/7)
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 40% (4/7)
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 50% (5/7)
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 60% (6/7)
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 30% (3/7)
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 50% (5/7)
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 70% (7/7)
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:45:55 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 1.83s
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 60% (6/7)
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 40% (4/7)
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 20% (2/7)
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 50% (5/7)
+Loading safetensors checkpoint shards:   2% Completed | 1/56 [00:01<01:46,  1.94s/it]
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 30% (3/7)
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 30% (3/7)
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 70% (7/7)
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:45:55 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 1.92s
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 40% (4/7)
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 50% (5/7)
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 50% (5/7)
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 40% (4/7)
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 60% (6/7)
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 50% (5/7)
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 70% (7/7)
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:45:55 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 1.94s
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 60% (6/7)
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 50% (5/7)
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 70% (7/7)
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:45:55 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 1.97s
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 60% (6/7)
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 60% (6/7)
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 70% (7/7)
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:45:55 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 2.02s
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 70% (7/7)
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:45:55 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 2.07s
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 60% (6/7)
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:55 [weight_utils.py:1087] Prefetching checkpoint files: 70% (7/7)
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:45:55 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 2.14s
+[transformers] Qwen3VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+Loading safetensors checkpoint shards:   4% Completed | 2/56 [00:02<01:11,  1.32s/it]
+(APIServer pid=1006035) INFO 12-05 18:45:56 [base.py:283] Multi-modal warmup completed in 32.961s
+Loading safetensors checkpoint shards:   5% Completed | 3/56 [00:03<01:01,  1.17s/it]
+Loading safetensors checkpoint shards:   7% Completed | 4/56 [00:04<00:52,  1.00s/it]
+Loading safetensors checkpoint shards:   9% Completed | 5/56 [00:05<00:46,  1.10it/s]
+Loading safetensors checkpoint shards:  11% Completed | 6/56 [00:06<00:42,  1.17it/s]
+Loading safetensors checkpoint shards:  12% Completed | 7/56 [00:06<00:39,  1.23it/s]
+Loading safetensors checkpoint shards:  14% Completed | 8/56 [00:07<00:39,  1.21it/s]
+Loading safetensors checkpoint shards:  16% Completed | 9/56 [00:08<00:39,  1.20it/s]
+Loading safetensors checkpoint shards:  18% Completed | 10/56 [00:09<00:36,  1.25it/s]
+Loading safetensors checkpoint shards:  20% Completed | 11/56 [00:09<00:34,  1.30it/s]
+Loading safetensors checkpoint shards:  21% Completed | 12/56 [00:10<00:33,  1.32it/s]
+Loading safetensors checkpoint shards:  23% Completed | 13/56 [00:11<00:32,  1.34it/s]
+Loading safetensors checkpoint shards:  25% Completed | 14/56 [00:12<00:34,  1.23it/s]
+Loading safetensors checkpoint shards:  27% Completed | 15/56 [00:13<00:33,  1.22it/s]
+Loading safetensors checkpoint shards:  29% Completed | 16/56 [00:13<00:31,  1.26it/s]
+Loading safetensors checkpoint shards:  30% Completed | 17/56 [00:14<00:29,  1.30it/s]
+Loading safetensors checkpoint shards:  32% Completed | 18/56 [00:15<00:28,  1.33it/s]
+Loading safetensors checkpoint shards:  34% Completed | 19/56 [00:16<00:27,  1.34it/s]
+Loading safetensors checkpoint shards:  36% Completed | 20/56 [00:17<00:29,  1.21it/s]
+Loading safetensors checkpoint shards:  38% Completed | 21/56 [00:17<00:28,  1.22it/s]
+Loading safetensors checkpoint shards:  39% Completed | 22/56 [00:18<00:26,  1.27it/s]
+Loading safetensors checkpoint shards:  41% Completed | 23/56 [00:19<00:25,  1.30it/s]
+Loading safetensors checkpoint shards:  43% Completed | 24/56 [00:20<00:24,  1.32it/s]
+Loading safetensors checkpoint shards:  45% Completed | 25/56 [00:20<00:23,  1.33it/s]
+Loading safetensors checkpoint shards:  46% Completed | 26/56 [00:21<00:24,  1.23it/s]
+Loading safetensors checkpoint shards:  48% Completed | 27/56 [00:22<00:23,  1.25it/s]
+Loading safetensors checkpoint shards:  50% Completed | 28/56 [00:23<00:21,  1.30it/s]
+Loading safetensors checkpoint shards:  52% Completed | 29/56 [00:23<00:20,  1.33it/s]
+Loading safetensors checkpoint shards:  54% Completed | 30/56 [00:24<00:19,  1.34it/s]
+Loading safetensors checkpoint shards:  55% Completed | 31/56 [00:25<00:18,  1.35it/s]
+Loading safetensors checkpoint shards:  57% Completed | 32/56 [00:26<00:19,  1.21it/s]
+Loading safetensors checkpoint shards:  59% Completed | 33/56 [00:27<00:18,  1.23it/s]
+Loading safetensors checkpoint shards:  61% Completed | 34/56 [00:27<00:17,  1.27it/s]
+Loading safetensors checkpoint shards:  62% Completed | 35/56 [00:28<00:16,  1.31it/s]
+Loading safetensors checkpoint shards:  64% Completed | 36/56 [00:29<00:15,  1.33it/s]
+Loading safetensors checkpoint shards:  66% Completed | 37/56 [00:30<00:14,  1.32it/s]
+Loading safetensors checkpoint shards:  68% Completed | 38/56 [00:31<00:14,  1.22it/s]
+Loading safetensors checkpoint shards:  70% Completed | 39/56 [00:31<00:13,  1.25it/s]
+Loading safetensors checkpoint shards:  71% Completed | 40/56 [00:32<00:12,  1.29it/s]
+Loading safetensors checkpoint shards:  73% Completed | 41/56 [00:33<00:11,  1.30it/s]
+Loading safetensors checkpoint shards:  75% Completed | 42/56 [00:34<00:10,  1.31it/s]
+Loading safetensors checkpoint shards:  77% Completed | 43/56 [00:34<00:10,  1.29it/s]
+Loading safetensors checkpoint shards:  79% Completed | 44/56 [00:35<00:09,  1.20it/s]
+Loading safetensors checkpoint shards:  80% Completed | 45/56 [00:36<00:09,  1.22it/s]
+Loading safetensors checkpoint shards:  82% Completed | 46/56 [00:37<00:07,  1.26it/s]
+Loading safetensors checkpoint shards:  84% Completed | 47/56 [00:38<00:06,  1.29it/s]
+Loading safetensors checkpoint shards:  86% Completed | 48/56 [00:38<00:06,  1.32it/s]
+Loading safetensors checkpoint shards:  88% Completed | 49/56 [00:39<00:05,  1.26it/s]
+Loading safetensors checkpoint shards:  89% Completed | 50/56 [00:40<00:04,  1.23it/s]
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:46:34 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+Loading safetensors checkpoint shards:  91% Completed | 51/56 [00:41<00:03,  1.27it/s]
+Loading safetensors checkpoint shards:  93% Completed | 52/56 [00:41<00:02,  1.61it/s]
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:46:35 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/1)
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:46:35 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 0.40s
+Loading safetensors checkpoint shards:  98% Completed | 55/56 [00:41<00:00,  3.27it/s]
+Loading safetensors checkpoint shards: 100% Completed | 56/56 [00:41<00:00,  3.66it/s]
+Loading safetensors checkpoint shards: 100% Completed | 56/56 [00:41<00:00,  1.34it/s]
+
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:35 [default_loader.py:543] Loading weights took 41.83 seconds
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:46:35 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:46:35 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 0.00s
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:46:36 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:46:36 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 0.00s
+/vllm-workspace/vllm-ascend/vllm_ascend/distributed/eplb/tensor_ops.py:56: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:437.)
+  replica_indices = (table_rows + ep_rank + logical_expert_ids) % replica_count
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:46:37 [model_runner.py:441] Model loading took 32.05 GiB memory and 54.175781 seconds
+/vllm-workspace/vllm-ascend/vllm_ascend/distributed/eplb/tensor_ops.py:56: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:437.)
+  replica_indices = (table_rows + ep_rank + logical_expert_ids) % replica_count
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:46:38 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:46:38 [model_runner.py:441] Model loading took 32.05 GiB memory and 54.983389 seconds
+/vllm-workspace/vllm-ascend/vllm_ascend/distributed/eplb/tensor_ops.py:56: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:437.)
+  replica_indices = (table_rows + ep_rank + logical_expert_ids) % replica_count
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:38 [base_loader.py:95] Initializing model took 1.068618 seconds
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:39 [weight_utils.py:860] Skipped 51/56 safetensors shard(s) holding no weights the model loads
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:39 [weight_utils.py:1154] Filesystem type for checkpoints: NFS. Checkpoint size: 17.83 GiB. Available RAM: 521.91 GiB.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:39 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:46:39 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/1)
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:46:39 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 0.78s
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:46:39 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:46:39 [model_runner.py:441] Model loading took 32.05 GiB memory and 55.825486 seconds
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:46:39 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:46:39 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 0.00s
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:39 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/1)
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:39 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 0.84s
+Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:00<00:03,  1.08it/s]
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:46:40 [weight_utils.py:1115] Prefetching checkpoint files into page cache started (in background, num_threads=8, block_size=16777216 bytes)
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:46:40 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/1)
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:46:40 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 0.80s
+Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:01<00:00,  3.67it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:01<00:00,  4.17it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:01<00:00,  3.47it/s]
+
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:40 [default_loader.py:543] Loading weights took 1.45 seconds
+/vllm-workspace/vllm-ascend/vllm_ascend/distributed/eplb/tensor_ops.py:56: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:437.)
+  replica_indices = (table_rows + ep_rank + logical_expert_ids) % replica_count
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:46:40 [weight_utils.py:1087] Prefetching checkpoint files: 10% (1/1)
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:46:40 [weight_utils.py:1110] Prefetching checkpoint files into page cache finished in 0.76s
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:41 [eplb_utils.py:147] EPLB is enabled for MoE part of drafter model /mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/.
+/vllm-workspace/vllm-ascend/vllm_ascend/distributed/eplb/tensor_ops.py:56: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:437.)
+  replica_indices = (table_rows + ep_rank + logical_expert_ids) % replica_count
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:46:41 [model_runner.py:441] Model loading took 32.05 GiB memory and 58.055601 seconds
+/vllm-workspace/vllm-ascend/vllm_ascend/distributed/eplb/tensor_ops.py:56: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:437.)
+  replica_indices = (table_rows + ep_rank + logical_expert_ids) % replica_count
+/vllm-workspace/vllm-ascend/vllm_ascend/distributed/eplb/tensor_ops.py:56: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:437.)
+  replica_indices = (table_rows + ep_rank + logical_expert_ids) % replica_count
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:42 [model_runner.py:441] Model loading took 32.05 GiB memory and 58.797342 seconds
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:42 [eplb_utils.py:169] EPLB is enabled for MoE part of model /mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/.
+/vllm-workspace/vllm-ascend/vllm_ascend/distributed/eplb/tensor_ops.py:56: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:437.)
+  replica_indices = (table_rows + ep_rank + logical_expert_ids) % replica_count
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:46:42 [model_runner.py:441] Model loading took 32.05 GiB memory and 58.918739 seconds
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:46:42 [model_runner.py:441] Model loading took 32.05 GiB memory and 59.251076 seconds
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:46:43 [model_runner.py:441] Model loading took 32.05 GiB memory and 60.034138 seconds
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:46:48 [eplb_communicator.py:357] Registering 84 NPU memory regions (27.87 GiB) for HIXL EPLB.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:04 [eplb_communicator.py:119] Initialized EPLB communicator: AscendHixlEplbCommunicator.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:04 [eplb_communicator.py:119] Initialized EPLB communicator: AscendHixlEplbCommunicator.
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:47:04 [interface.py:786] Setting kv cache block size to 512 for CUSTOM backend(s).
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:47:04 [interface.py:786] Setting kv cache block size to 512 for CUSTOM backend(s).
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:04 [interface.py:786] Setting kv cache block size to 512 for CUSTOM backend(s).
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:47:04 [interface.py:786] Setting kv cache block size to 512 for CUSTOM backend(s).
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:47:04 [interface.py:786] Setting kv cache block size to 512 for CUSTOM backend(s).
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:47:04 [interface.py:786] Setting kv cache block size to 512 for CUSTOM backend(s).
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:47:04 [interface.py:786] Setting kv cache block size to 512 for CUSTOM backend(s).
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:47:04 [interface.py:1120] Setting attention block size to 1024 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:47:04 [interface.py:1120] Setting attention block size to 1024 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:47:04 [interface.py:1144] Padding mamba page size by 86.86% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:04 [interface.py:1120] Setting attention block size to 1024 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:47:04 [interface.py:1120] Setting attention block size to 1024 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:47:04 [interface.py:1144] Padding mamba page size by 86.86% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:04 [interface.py:1144] Padding mamba page size by 86.86% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:47:04 [interface.py:1120] Setting attention block size to 1024 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:47:04 [interface.py:1144] Padding mamba page size by 86.86% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:47:04 [interface.py:1144] Padding mamba page size by 86.86% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:47:04 [interface.py:1120] Setting attention block size to 1024 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:47:04 [interface.py:786] Setting kv cache block size to 512 for CUSTOM backend(s).
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:47:04 [interface.py:1144] Padding mamba page size by 86.86% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:47:04 [interface.py:1120] Setting attention block size to 1024 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:47:04 [interface.py:1144] Padding mamba page size by 86.86% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:47:04 [interface.py:1120] Setting attention block size to 1024 tokens to ensure that attention page size is >= mamba page size.
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:47:04 [interface.py:1144] Padding mamba page size by 86.86% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=1018926) INFO 12-05 18:47:04 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=1018926) WARNING 12-05 18:47:04 [kv_cache_planning.py:583] Add 3 padding layers, may waste at most 6.67% KV cache memory
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:21 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 20480 tokens, and profiled with 1 image items of the maximum feature size.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:24 [eplb_state.py:830] Rearranging experts (async mode) (profile)...
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:34 [eplb_state.py:1002] Rearranged experts  (profile)  in 8.67 s.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:44 [eplb_state.py:1002] Rearranged experts  (profile)  in 18.64 s.
+(Worker_TP5_EP5 pid=1022119) WARNING 12-05 18:47:45 [kv_cache_planning.py:583] Add 3 padding layers, may waste at most 6.67% KV cache memory
+(Worker_TP4_EP4 pid=1022062) WARNING 12-05 18:47:45 [kv_cache_planning.py:583] Add 3 padding layers, may waste at most 6.67% KV cache memory
+(Worker_TP0_EP0 pid=1021901) WARNING 12-05 18:47:45 [kv_cache_planning.py:583] Add 3 padding layers, may waste at most 6.67% KV cache memory
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:45 [worker.py:856] Available KV cache memory: 46.60 GiB
+(Worker_TP2_EP2 pid=1021905) WARNING 12-05 18:47:45 [kv_cache_planning.py:583] Add 3 padding layers, may waste at most 6.67% KV cache memory
+(Worker_TP7_EP7 pid=1022135) WARNING 12-05 18:47:45 [kv_cache_planning.py:583] Add 3 padding layers, may waste at most 6.67% KV cache memory
+(Worker_TP1_EP1 pid=1021907) WARNING 12-05 18:47:45 [kv_cache_planning.py:583] Add 3 padding layers, may waste at most 6.67% KV cache memory
+(Worker_TP6_EP6 pid=1022132) WARNING 12-05 18:47:45 [kv_cache_planning.py:583] Add 3 padding layers, may waste at most 6.67% KV cache memory
+(Worker_TP3_EP3 pid=1022063) WARNING 12-05 18:47:45 [kv_cache_planning.py:583] Add 3 padding layers, may waste at most 6.67% KV cache memory
+(EngineCore pid=1018926) INFO 12-05 18:47:45 [kv_cache_utils.py:1168] NPU KV cache size: 5,656,637 tokens, Maximum concurrency for 262,144 tokens per request: 21.58x
+(EngineCore pid=1018926) INFO 12-05 18:47:45 [kv_cache_utils.py:861] kv cache group sizes (1024, 262144, 262144, 262144)
+(EngineCore pid=1018926) INFO 12-05 18:47:45 [kv_cache_utils.py:862] kv lcm block sizes 262144
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:45 [speculator.py:461] Attention backend(s) CUSTOM cannot update draft decode metadata in place; falling back to rebuilding attention metadata eagerly.
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:47:49 [worker.py:1164] Free memory on device (91.06/91.75 GiB) on startup. Desired GPU memory utilization is (0.95, 87.16 GiB). Actual usage: 32.05 GiB for weights, 5.09 GiB for peak activation, 3.34 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=49968436326` (46.54 GiB) to fit into requested memory, or `--kv-cache-memory=54154722816` (50.44 GiB) to fully utilize NPU free memory. Current KV cache memory: 46.68 GiB. After warmup: torch reserved memory 80.14 GiB, torch allocated memory 79.96 GiB.
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:47:49 [worker.py:1164] Free memory on device (91.06/91.75 GiB) on startup. Desired GPU memory utilization is (0.95, 87.16 GiB). Actual usage: 32.05 GiB for weights, 5.09 GiB for peak activation, 3.34 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=49968555110` (46.54 GiB) to fit into requested memory, or `--kv-cache-memory=54151622144` (50.43 GiB) to fully utilize NPU free memory. Current KV cache memory: 46.68 GiB. After warmup: torch reserved memory 80.14 GiB, torch allocated memory 79.96 GiB.
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:47:49 [worker.py:1164] Free memory on device (91.06/91.75 GiB) on startup. Desired GPU memory utilization is (0.95, 87.16 GiB). Actual usage: 32.05 GiB for weights, 5.09 GiB for peak activation, 3.34 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=49969030246` (46.54 GiB) to fit into requested memory, or `--kv-cache-memory=54154972672` (50.44 GiB) to fully utilize NPU free memory. Current KV cache memory: 46.68 GiB. After warmup: torch reserved memory 80.14 GiB, torch allocated memory 79.96 GiB.
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:47:49 [worker.py:1164] Free memory on device (91.06/91.75 GiB) on startup. Desired GPU memory utilization is (0.95, 87.16 GiB). Actual usage: 32.05 GiB for weights, 5.09 GiB for peak activation, 3.34 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=49966740582` (46.54 GiB) to fit into requested memory, or `--kv-cache-memory=54148423168` (50.43 GiB) to fully utilize NPU free memory. Current KV cache memory: 46.68 GiB. After warmup: torch reserved memory 80.14 GiB, torch allocated memory 79.96 GiB.
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:47:49 [worker.py:1164] Free memory on device (91.06/91.75 GiB) on startup. Desired GPU memory utilization is (0.95, 87.16 GiB). Actual usage: 32.05 GiB for weights, 5.09 GiB for peak activation, 3.33 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=49969136742` (46.54 GiB) to fit into requested memory, or `--kv-cache-memory=54150548992` (50.43 GiB) to fully utilize NPU free memory. Current KV cache memory: 46.68 GiB. After warmup: torch reserved memory 80.14 GiB, torch allocated memory 79.96 GiB.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:49 [worker.py:1164] Free memory on device (90.78/91.75 GiB) on startup. Desired GPU memory utilization is (0.95, 87.16 GiB). Actual usage: 32.05 GiB for weights, 5.09 GiB for peak activation, 3.42 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=49876616294` (46.45 GiB) to fit into requested memory, or `--kv-cache-memory=53766200832` (50.07 GiB) to fully utilize NPU free memory. Current KV cache memory: 46.6 GiB. After warmup: torch reserved memory 80.14 GiB, torch allocated memory 79.96 GiB.
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:47:49 [worker.py:1164] Free memory on device (91.05/91.75 GiB) on startup. Desired GPU memory utilization is (0.95, 87.16 GiB). Actual usage: 32.05 GiB for weights, 5.09 GiB for peak activation, 3.34 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=49968161894` (46.54 GiB) to fit into requested memory, or `--kv-cache-memory=54146539008` (50.43 GiB) to fully utilize NPU free memory. Current KV cache memory: 46.68 GiB. After warmup: torch reserved memory 80.14 GiB, torch allocated memory 79.96 GiB.
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:47:49 [worker.py:1164] Free memory on device (91.05/91.75 GiB) on startup. Desired GPU memory utilization is (0.95, 87.16 GiB). Actual usage: 32.05 GiB for weights, 5.09 GiB for peak activation, 3.34 GiB for non-torch memory, 0.0 GiB for NPU graph memory. Replace gpu_memory_utilization with `--kv-cache-memory=49968989286` (46.54 GiB) to fit into requested memory, or `--kv-cache-memory=54147350016` (50.43 GiB) to fully utilize NPU free memory. Current KV cache memory: 46.68 GiB. After warmup: torch reserved memory 80.14 GiB, torch allocated memory 79.96 GiB.
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:47:53 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=6 visible_npus=[0, 1, 2, 3, 4, 5, 6, 7]
+(Worker_TP6_EP6 pid=1022132) WARNING 12-05 18:47:53 [cpu_binding.py:347] [cpu_bind_ascend_950] uvb_poll_window_thread not found. If running in Docker, start the container with '--pid=host'.
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:47:53 [cpu_binding.py:623] The CPU allocation plan is as follows:
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:47:53 [cpu_binding.py:631] Ascend 950 NPU6: worker=[64 65 66 67 68 69 70 71]
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:47:53 [cpu_binding.py:663] [migrate] NPU:6 -> NUMA [1]
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:47:53 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=3 visible_npus=[0, 1, 2, 3, 4, 5, 6, 7]
+(Worker_TP3_EP3 pid=1022063) WARNING 12-05 18:47:53 [cpu_binding.py:347] [cpu_bind_ascend_950] uvb_poll_window_thread not found. If running in Docker, start the container with '--pid=host'.
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:47:53 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=7 visible_npus=[0, 1, 2, 3, 4, 5, 6, 7]
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:47:53 [cpu_binding.py:623] The CPU allocation plan is as follows:
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:47:53 [cpu_binding.py:631] Ascend 950 NPU3: worker=[168 169 170 171 172 173 174 175]
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:47:53 [cpu_binding.py:663] [migrate] NPU:3 -> NUMA [3]
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:47:53 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=1 visible_npus=[0, 1, 2, 3, 4, 5, 6, 7]
+(Worker_TP7_EP7 pid=1022135) WARNING 12-05 18:47:53 [cpu_binding.py:347] [cpu_bind_ascend_950] uvb_poll_window_thread not found. If running in Docker, start the container with '--pid=host'.
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:47:53 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=5 visible_npus=[0, 1, 2, 3, 4, 5, 6, 7]
+(Worker_TP1_EP1 pid=1021907) WARNING 12-05 18:47:54 [cpu_binding.py:347] [cpu_bind_ascend_950] uvb_poll_window_thread not found. If running in Docker, start the container with '--pid=host'.
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:47:54 [cpu_binding.py:623] The CPU allocation plan is as follows:
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:47:54 [cpu_binding.py:631] Ascend 950 NPU7: worker=[72 73 74 75 76 77 78 79]
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:47:54 [cpu_binding.py:663] [migrate] NPU:7 -> NUMA [1]
+(Worker_TP5_EP5 pid=1022119) WARNING 12-05 18:47:54 [cpu_binding.py:347] [cpu_bind_ascend_950] uvb_poll_window_thread not found. If running in Docker, start the container with '--pid=host'.
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:47:54 [cpu_binding.py:623] The CPU allocation plan is as follows:
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:47:54 [cpu_binding.py:631] Ascend 950 NPU1: worker=[152 153 154 155 156 157 158 159]
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:47:54 [cpu_binding.py:663] [migrate] NPU:1 -> NUMA [3]
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:47:54 [cpu_binding.py:623] The CPU allocation plan is as follows:
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:47:54 [cpu_binding.py:631] Ascend 950 NPU5: worker=[56 57 58 59 60 61 62 63]
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:47:54 [cpu_binding.py:663] [migrate] NPU:5 -> NUMA [1]
+(Worker_TP5_EP5 pid=1022119) INFO 12-05 18:47:54 [cpu_binding.py:695] [irq] IRQ binding skipped on Ascend 950.
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:47:54 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=2 visible_npus=[0, 1, 2, 3, 4, 5, 6, 7]
+(Worker_TP2_EP2 pid=1021905) WARNING 12-05 18:47:54 [cpu_binding.py:347] [cpu_bind_ascend_950] uvb_poll_window_thread not found. If running in Docker, start the container with '--pid=host'.
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:47:54 [cpu_binding.py:623] The CPU allocation plan is as follows:
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:47:54 [cpu_binding.py:631] Ascend 950 NPU2: worker=[160 161 162 163 164 165 166 167]
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:47:54 [cpu_binding.py:663] [migrate] NPU:2 -> NUMA [3]
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:47:54 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=4 visible_npus=[0, 1, 2, 3, 4, 5, 6, 7]
+(Worker_TP4_EP4 pid=1022062) WARNING 12-05 18:47:54 [cpu_binding.py:347] [cpu_bind_ascend_950] uvb_poll_window_thread not found. If running in Docker, start the container with '--pid=host'.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:54 [cpu_binding.py:539] [cpu_bind_mode] mode=topo_affinity rank=0 visible_npus=[0, 1, 2, 3, 4, 5, 6, 7]
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:47:54 [cpu_binding.py:623] The CPU allocation plan is as follows:
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:47:54 [cpu_binding.py:631] Ascend 950 NPU4: worker=[48 49 50 51 52 53 54 55]
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:47:54 [cpu_binding.py:663] [migrate] NPU:4 -> NUMA [1]
+(Worker_TP0_EP0 pid=1021901) WARNING 12-05 18:47:54 [cpu_binding.py:347] [cpu_bind_ascend_950] uvb_poll_window_thread not found. If running in Docker, start the container with '--pid=host'.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:54 [cpu_binding.py:623] The CPU allocation plan is as follows:
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:54 [cpu_binding.py:631] Ascend 950 NPU0: worker=[144 145 146 147 148 149 150 151]
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:54 [cpu_binding.py:663] [migrate] NPU:0 -> NUMA [3]
+(Worker_TP4_EP4 pid=1022062) INFO 12-05 18:47:55 [cpu_binding.py:695] [irq] IRQ binding skipped on Ascend 950.
+(Worker_TP2_EP2 pid=1021905) INFO 12-05 18:47:55 [cpu_binding.py:695] [irq] IRQ binding skipped on Ascend 950.
+(Worker_TP3_EP3 pid=1022063) INFO 12-05 18:47:56 [cpu_binding.py:695] [irq] IRQ binding skipped on Ascend 950.
+(Worker_TP7_EP7 pid=1022135) INFO 12-05 18:47:56 [cpu_binding.py:695] [irq] IRQ binding skipped on Ascend 950.
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:47:57 [cpu_binding.py:695] [irq] IRQ binding skipped on Ascend 950.
+(Worker_TP1_EP1 pid=1021907) INFO 12-05 18:47:58 [cpu_binding.py:695] [irq] IRQ binding skipped on Ascend 950.
+(Worker_TP6_EP6 pid=1022132) INFO 12-05 18:47:58 [cpu_binding.py:695] [irq] IRQ binding skipped on Ascend 950.
+(EngineCore pid=1018926) INFO 12-05 18:47:58 [core.py:458] init engine (profile, create kv cache, warmup model) took 54.07 s
+[fastokens] patch_transformers: successfully patched transformers v5.19.0
+(EngineCore pid=1018926) WARNING 12-05 18:48:17 [vllm.py:1709] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(EngineCore pid=1018926) WARNING 12-05 18:48:17 [vllm.py:1733] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=1018926) INFO 12-05 18:48:17 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(EngineCore pid=1018926) INFO 12-05 18:48:17 [vllm.py:1917] Cudagraph is disabled under eager mode
+(EngineCore pid=1018926) INFO 12-05 18:48:17 [platform.py:1660] Compilation disabled, using eager mode by default
+(EngineCore pid=1018926) INFO 12-05 18:48:17 [platform.py:2110] Set PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+(EngineCore pid=1018926) INFO 12-05 18:48:17 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=1006035) INFO 12-05 18:48:17 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=1006035) INFO 12-05 18:48:17 [factories.py:105] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=1006035) INFO 12-05 18:48:17 [parser_manager.py:36] "auto" tool choice has been enabled.
+(APIServer pid=1006035) INFO 12-05 18:48:20 [hf.py:743] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1006035) WARNING 12-05 18:48:20 [model.py:1931] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1006035) WARNING 12-05 18:48:20 [serving.py:320] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system prompt. Each new one changes the prompt prefix, so the rest of the conversation misses the prefix cache. Pass a --chat-template that accepts non-leading system messages to avoid this.
+(APIServer pid=1006035) INFO 12-05 18:48:21 [entry.py:139] Starting vLLM server on http://0.0.0.0:30160
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:188] Available routes are:
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /docs, Methods: HEAD, GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /load, Methods: GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /health, Methods: GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /metrics, Methods: GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /tokenize, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /detokenize, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /set_metrics_level, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/models, Methods: GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /ping, Methods: GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /ping, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /invocations, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/responses, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/completions, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/messages, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /generative_scoring, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/messages/render, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/completions/render, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/responses/render, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=1006035) INFO 12-05 18:48:21 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST
+INFO:     Started server process [1006035]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     141.1.26.223:42700 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48338 - "GET /health HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48352 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     141.1.26.223:43572 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:44452 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:45348 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47852 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:46244 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:47142 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:48042 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:48946 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49664 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:49878 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:50780 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52976 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52980 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52984 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:51674 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:46008 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:51:01 [loggers.py:335] Engine 000: Avg prompt throughput: 1.0 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:53362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:53370 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:53376 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:53382 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:52582 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:51:11 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     127.0.0.1:48626 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:34564 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:34572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:34582 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:34592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:53484 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:34564 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35570 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:51:31 [loggers.py:335] Engine 000: Avg prompt throughput: 26215.0 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 2.9%
+INFO:     141.61.45.106:35582 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:54390 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44540 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:51:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39326.2 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.3%
+INFO:     141.61.45.106:54928 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:54932 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:54940 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:51:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39317.4 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.1.26.223:55288 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:59868 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:59882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:59888 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:52:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39324.1 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.1%
+INFO:     141.61.45.106:38194 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:56192 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:38200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:38214 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:52:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.8 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.7%
+INFO:     141.61.45.106:43680 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35804 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:43696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:52:21 [loggers.py:335] Engine 000: Avg prompt throughput: 26217.4 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.1%
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:52:22 [patch_eplb.py:907] HIXL EPLB transfer: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ (draft) rank=0 launch_ms=6.283 background_transfer_ms=5.958 confirmation_ms=0.166 foreground_wait_ms=0.058 requests=7 bytes=1409286144 layers=1 migration_span_steps=10 migration_deferred_steps=9
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:52:22 [patch_eplb.py:729] Ascend async EPLB cycle committed: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ (draft) mean=2.5796->1.0619 p95=2.7830->1.1007 changed_layers=1 rank_transfers=451 cross_node_transfers=0
+INFO:     141.61.45.106:55362 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:57092 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:55364 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:55374 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:52:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.4 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.7%
+INFO:     141.61.45.106:57134 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:57148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:58000 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:57156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:52:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.3%
+INFO:     141.61.45.106:55524 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:57134 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:52:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.9%
+INFO:     141.61.45.106:55536 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:58896 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41564 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:55524 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:53:01 [loggers.py:335] Engine 000: Avg prompt throughput: 26214.1 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.4%
+INFO:     141.61.45.106:51990 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52000 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:59802 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52004 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:53:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.4 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.61.45.106:35798 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39604 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:53:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 1.5%
+INFO:     141.1.26.223:60700 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:53:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.1 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:45488 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:45490 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:33378 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:53:41 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:34278 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:35186 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56296 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56310 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56320 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51842 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:36090 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:59322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:54:31 [loggers.py:335] Engine 000: Avg prompt throughput: 1.0 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:39178 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39194 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39198 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39206 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:36992 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:54:41 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:52664 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52670 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:37894 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52680 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52694 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:55:01 [loggers.py:335] Engine 000: Avg prompt throughput: 26217.1 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.7%
+INFO:     141.61.45.106:54064 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:54080 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:38798 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52680 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:55:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.2%
+INFO:     141.61.45.106:52694 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:32942 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52576 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:55:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39319.7 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.8%
+INFO:     141.61.45.106:32944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:39702 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:55:29 [patch_eplb.py:907] HIXL EPLB transfer: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ rank=0 launch_ms=16433.220 background_transfer_ms=92.843 confirmation_ms=55.968 foreground_wait_ms=0.908 requests=420 bytes=22694461440 layers=60 migration_span_steps=199 migration_deferred_steps=139
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:55:29 [patch_eplb.py:729] Ascend async EPLB cycle committed: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ mean=1.4078->1.0780 p95=1.6166->1.1259 changed_layers=60 rank_transfers=27236 cross_node_transfers=0
+(APIServer pid=1006035) INFO 12-05 18:55:31 [loggers.py:335] Engine 000: Avg prompt throughput: 26213.2 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 2.9%
+INFO:     141.61.45.106:49172 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:40600 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39484 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:55:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.5 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.2%
+INFO:     141.61.45.106:48046 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48072 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:55:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.8 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.8%
+INFO:     141.1.26.223:41502 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58884 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58896 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:56:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.4%
+INFO:     141.61.45.106:50884 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:42404 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50914 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:56:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.0%
+INFO:     141.61.45.106:47212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:47214 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39032 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:56:21 [loggers.py:335] Engine 000: Avg prompt throughput: 26214.7 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 3.0%
+INFO:     141.61.45.106:47224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:43300 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39480 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39496 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:56:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39320.7 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.4%
+INFO:     141.61.45.106:34236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:34252 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:44196 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:34256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:56:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.3 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.3%
+INFO:     141.61.45.106:60408 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:60414 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:56:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39324.5 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 1.9%
+INFO:     141.1.26.223:45098 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:57:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39317.5 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:45870 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:45878 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:46004 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:57:11 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     127.0.0.1:37606 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:46900 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:47816 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49410 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49422 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49436 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:48718 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52318 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52334 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52336 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52338 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:58:01 [loggers.py:335] Engine 000: Avg prompt throughput: 1.0 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:49622 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:58:11 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:44404 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44418 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54406 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44452 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:58:21 [loggers.py:335] Engine 000: Avg prompt throughput: 13108.3 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.1%
+INFO:     141.1.26.223:50538 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56582 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56588 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56602 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:58:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39278.6 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.7%
+INFO:     141.61.45.106:44362 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:51446 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44378 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:58:41 [loggers.py:335] Engine 000: Avg prompt throughput: 26214.3 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 2.7%
+INFO:     141.61.45.106:44386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:58:42 [patch_eplb.py:907] HIXL EPLB transfer: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ (draft) rank=0 launch_ms=19.316 background_transfer_ms=5.274 confirmation_ms=2.629 foreground_wait_ms=0.066 requests=7 bytes=1484783616 layers=1 migration_span_steps=11 migration_deferred_steps=10
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 18:58:42 [patch_eplb.py:729] Ascend async EPLB cycle committed: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ (draft) mean=1.1279->1.0686 p95=1.2244->1.1138 changed_layers=1 rank_transfers=465 cross_node_transfers=0
+INFO:     141.61.45.106:57288 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:57298 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:58:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.6 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.1%
+INFO:     141.1.26.223:52358 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:54380 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:54394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:54400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:59:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39324.5 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.0%
+INFO:     141.61.45.106:42484 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42490 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:53276 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42502 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:59:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.3 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.6%
+INFO:     141.61.45.106:54400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:37184 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:37186 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:59:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.4 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.2%
+INFO:     141.1.26.223:54182 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48424 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:59:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.6 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.8%
+INFO:     141.61.45.106:56196 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:55092 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:59:41 [loggers.py:335] Engine 000: Avg prompt throughput: 26214.5 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 2.8%
+INFO:     141.61.45.106:56218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52010 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 18:59:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.5 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.1%
+INFO:     141.61.45.106:36290 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:56008 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:36292 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:36298 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:00:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.7%
+INFO:     141.61.45.106:46060 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:46066 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:56932 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:46080 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:00:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.8 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.7%
+INFO:     127.0.0.1:50560 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:00:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.7 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, NPU KV cache usage: 1.2%
+INFO:     141.1.26.223:57842 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49646 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49648 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:00:31 [loggers.py:335] Engine 000: Avg prompt throughput: 13107.2 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:58754 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:00:41 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:59670 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35008 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35016 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35030 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:60610 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43332 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41388 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:33314 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41402 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41408 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41424 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41438 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:01:31 [loggers.py:335] Engine 000: Avg prompt throughput: 1.0 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:34248 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:01:41 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:58364 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58370 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58376 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58380 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:01:45 [patch_eplb.py:907] HIXL EPLB transfer: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ rank=0 launch_ms=15970.004 background_transfer_ms=82.989 confirmation_ms=54.833 foreground_wait_ms=0.939 requests=420 bytes=22707830784 layers=60 migration_span_steps=201 migration_deferred_steps=141
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:01:45 [patch_eplb.py:729] Ascend async EPLB cycle committed: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ mean=1.1813->1.0883 p95=1.3106->1.1482 changed_layers=60 rank_transfers=27249 cross_node_transfers=0
+INFO:     141.61.45.106:58394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58406 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:01:51 [loggers.py:335] Engine 000: Avg prompt throughput: 26215.0 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.3%
+INFO:     141.1.26.223:35182 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:51118 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58380 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:02:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39223.5 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.9%
+INFO:     141.61.45.106:51128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:36136 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42382 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:02:11 [loggers.py:335] Engine 000: Avg prompt throughput: 26214.5 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 2.9%
+INFO:     141.61.45.106:42392 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48106 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42414 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48118 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:02:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39325.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.3%
+INFO:     141.61.45.106:44976 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:37066 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44992 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44996 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:02:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.1 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.61.45.106:48674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48688 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:38014 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:48696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:02:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.5%
+INFO:     141.61.45.106:49616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49622 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49632 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:02:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.0%
+INFO:     141.1.26.223:38950 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:60356 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:60368 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:60378 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:03:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.2 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.0%
+INFO:     141.61.45.106:49530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:39900 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49538 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:03:11 [loggers.py:335] Engine 000: Avg prompt throughput: 26214.1 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 3.0%
+INFO:     141.61.45.106:45310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:45312 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43114 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:45328 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:03:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.4%
+INFO:     141.61.45.106:58256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:40836 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58274 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:03:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39320.2 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.61.45.106:50230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50244 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:41772 - "GET /metrics HTTP/1.1" 200 OK
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:03:41 [patch_eplb.py:907] HIXL EPLB transfer: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ (draft) rank=0 launch_ms=0.847 background_transfer_ms=7.531 confirmation_ms=1.604 foreground_wait_ms=0.064 requests=7 bytes=1434451968 layers=1 migration_span_steps=11 migration_deferred_steps=10
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:03:41 [patch_eplb.py:729] Ascend async EPLB cycle committed: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ (draft) mean=1.1183->1.0629 p95=1.1947->1.1017 changed_layers=1 rank_transfers=463 cross_node_transfers=0
+(APIServer pid=1006035) INFO 12-05 19:03:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39320.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 1.5%
+(APIServer pid=1006035) INFO 12-05 19:03:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39308.5 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:42710 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42658 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42664 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:04:01 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:43658 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52696 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:44594 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:40052 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:40058 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:40064 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:45528 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:47514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:46466 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35372 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35376 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35386 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35396 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:05:01 [loggers.py:335] Engine 000: Avg prompt throughput: 1.0 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:47412 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:05:11 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:35154 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35160 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35180 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35190 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40676 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:05:21 [loggers.py:335] Engine 000: Avg prompt throughput: 26215.9 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.7%
+INFO:     141.1.26.223:48350 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:53854 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:53870 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:53878 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:05:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.8 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.2%
+INFO:     141.61.45.106:35536 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35544 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:49286 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35556 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:05:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.3 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.8%
+INFO:     141.61.45.106:39648 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39662 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:05:51 [loggers.py:335] Engine 000: Avg prompt throughput: 26216.5 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 2.9%
+INFO:     141.61.45.106:39668 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:50220 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:57738 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:57744 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:06:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.5 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.2%
+INFO:     141.61.45.106:52584 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:51170 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52594 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:06:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.7 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.8%
+INFO:     141.61.45.106:36460 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:36462 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51988 - "GET /metrics HTTP/1.1" 200 OK
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:06:18 [patch_eplb.py:907] HIXL EPLB transfer: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ rank=0 launch_ms=15968.787 background_transfer_ms=80.254 confirmation_ms=51.508 foreground_wait_ms=0.544 requests=420 bytes=22747938816 layers=60 migration_span_steps=148 migration_deferred_steps=88
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:06:18 [patch_eplb.py:729] Ascend async EPLB cycle committed: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ mean=1.1646->1.0789 p95=1.2963->1.1385 changed_layers=60 rank_transfers=27253 cross_node_transfers=0
+INFO:     141.61.45.106:36474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:06:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.6 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.7%
+INFO:     141.1.26.223:52104 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50798 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50808 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:06:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39325.1 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.3%
+INFO:     141.61.45.106:37036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:37044 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:53040 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:37052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:06:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.7 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.9%
+INFO:     141.61.45.106:50236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:06:51 [loggers.py:335] Engine 000: Avg prompt throughput: 26214.3 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 2.9%
+INFO:     141.61.45.106:50248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:53974 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56284 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:07:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.6 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.3%
+INFO:     141.61.45.106:47222 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:47226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:54918 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:07:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.4 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 1.9%
+INFO:     127.0.0.1:44150 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:07:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39317.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:55860 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52006 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52020 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:07:31 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:56818 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:57770 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:53724 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:53732 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:53738 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:58732 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41908 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:43320 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:08:21 [loggers.py:335] Engine 000: Avg prompt throughput: 1.0 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:59686 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35202 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35208 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35210 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35214 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:08:31 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:60624 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:45252 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:45262 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:45276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:45286 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:45252 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:34918 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:08:51 [loggers.py:335] Engine 000: Avg prompt throughput: 26214.8 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.4%
+INFO:     141.61.45.106:38750 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:33326 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:38754 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:38770 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:09:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.61.45.106:47820 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:47834 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:34268 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:47840 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:09:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.3 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.61.45.106:54124 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:54140 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35020 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:54152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:09:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39319.7 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.5%
+INFO:     141.1.26.223:35208 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:46440 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:46456 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:46466 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:09:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.4 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.0%
+INFO:     141.61.45.106:43548 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:36146 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:43550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:43556 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:09:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.2 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.6%
+INFO:     141.61.45.106:52366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52382 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:09:51 [loggers.py:335] Engine 000: Avg prompt throughput: 26214.9 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.4%
+INFO:     141.61.45.106:58410 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:37098 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58440 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:10:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.0%
+INFO:     141.61.45.106:36156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:10:03 [patch_eplb.py:907] HIXL EPLB transfer: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ (draft) rank=0 launch_ms=1.062 background_transfer_ms=6.258 confirmation_ms=3.005 foreground_wait_ms=0.060 requests=7 bytes=1384120320 layers=1 migration_span_steps=10 migration_deferred_steps=9
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:10:03 [patch_eplb.py:729] Ascend async EPLB cycle committed: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ (draft) mean=1.1251->1.0636 p95=1.2152->1.1219 changed_layers=1 rank_transfers=456 cross_node_transfers=0
+INFO:     141.61.45.106:36170 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:38068 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:36182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:10:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.7 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.61.45.106:44642 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44648 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59570 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44652 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:10:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39320.7 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.5%
+INFO:     141.1.26.223:39030 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:55148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:55152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:55162 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:10:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39320.8 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.1%
+INFO:     141.61.45.106:53644 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:39982 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:10:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39319.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 1 reqs, NPU KV cache usage: 0.7%
+(APIServer pid=1006035) INFO 12-05 19:10:51 [loggers.py:335] Engine 000: Avg prompt throughput: 26214.2 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:40936 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49126 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:49134 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:11:01 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:41894 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56272 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:42854 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42212 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42228 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42232 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:43810 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44750 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:11:51 [loggers.py:335] Engine 000: Avg prompt throughput: 1.0 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:44764 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44768 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44774 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:44788 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:44760 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:12:01 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:45706 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:38194 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:38206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:38222 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:38224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56556 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48472 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56570 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:12:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39324.7 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.1.26.223:46650 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:60094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:60102 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:60110 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:12:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.1 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.8%
+INFO:     141.61.45.106:52080 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52090 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:47586 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:52098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:12:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.2 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.4%
+INFO:     141.61.45.106:58110 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:58130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:12:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.5 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.0%
+INFO:     141.1.26.223:48522 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:37208 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:37212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:13:01 [loggers.py:335] Engine 000: Avg prompt throughput: 26215.3 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 3.0%
+INFO:     141.61.45.106:37220 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50434 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:13:05 [patch_eplb.py:907] HIXL EPLB transfer: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ rank=0 launch_ms=15654.820 background_transfer_ms=82.811 confirmation_ms=50.077 foreground_wait_ms=0.915 requests=413 bytes=22253273088 layers=59 migration_span_steps=197 migration_deferred_steps=138
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:13:05 [patch_eplb.py:729] Ascend async EPLB cycle committed: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ mean=1.1614->1.0892 p95=1.2858->1.1559 changed_layers=59 rank_transfers=26680 cross_node_transfers=0
+INFO:     141.1.26.223:49498 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:13:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.1 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.4%
+INFO:     141.61.45.106:34492 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:34506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34958 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:34518 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:13:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.1.26.223:50430 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41372 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41376 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:13:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.8 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.61.45.106:42686 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42692 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:51354 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42700 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:13:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.3 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.5%
+INFO:     141.61.45.106:42224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:13:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39325.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.0%
+INFO:     141.1.26.223:52272 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:47896 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:47908 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:47920 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:14:01 [loggers.py:335] Engine 000: Avg prompt throughput: 39324.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.6%
+INFO:     141.1.26.223:53196 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:14:11 [loggers.py:335] Engine 000: Avg prompt throughput: 26216.3 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 1 reqs, NPU KV cache usage: 2.4%
+INFO:     127.0.0.1:45602 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42868 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:14:21 [loggers.py:335] Engine 000: Avg prompt throughput: 26215.5 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:54114 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:14:31 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:55038 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:55958 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41026 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41042 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41054 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:56886 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:51400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:36632 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:36638 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:36640 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:36652 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46718 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:15:21 [loggers.py:335] Engine 000: Avg prompt throughput: 1.0 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:57802 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:15:31 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:39002 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39012 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39028 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:58724 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:39046 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:15:41 [loggers.py:335] Engine 000: Avg prompt throughput: 26216.9 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.3%
+INFO:     141.61.45.106:41450 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41458 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:41464 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:15:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 0.9%
+INFO:     141.1.26.223:59642 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:33014 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:33022 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:16:01 [loggers.py:335] Engine 000: Avg prompt throughput: 26215.8 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 2.9%
+INFO:     141.61.45.106:33038 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35184 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:60578 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:35190 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:16:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.2 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.3%
+INFO:     141.61.45.106:46950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:46960 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55352 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:46972 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:16:20 [patch_eplb.py:907] HIXL EPLB transfer: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ (draft) rank=0 launch_ms=0.861 background_transfer_ms=7.957 confirmation_ms=0.810 foreground_wait_ms=0.060 requests=7 bytes=1358954496 layers=1 migration_span_steps=10 migration_deferred_steps=9
+(Worker_TP0_EP0 pid=1021901) INFO 12-05 19:16:20 [patch_eplb.py:729] Ascend async EPLB cycle committed: model=/mnt/share/weight/Qwen3.5-397B-A17B-w4a8c8/ (draft) mean=1.1173->1.0718 p95=1.1935->1.1180 changed_layers=1 rank_transfers=431 cross_node_transfers=0
+(APIServer pid=1006035) INFO 12-05 19:16:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39321.8 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.1.26.223:33264 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56534 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56542 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:16:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.2 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.8%
+INFO:     141.61.45.106:50394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50404 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:34188 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:16:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.4 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.4%
+INFO:     141.61.45.106:50462 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:50478 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:16:51 [loggers.py:335] Engine 000: Avg prompt throughput: 39326.3 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.0%
+INFO:     141.1.26.223:35120 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:43142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:43150 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:17:01 [loggers.py:335] Engine 000: Avg prompt throughput: 26216.0 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 2 reqs, NPU KV cache usage: 3.0%
+INFO:     141.61.45.106:43166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:42480 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.1.26.223:36052 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:43142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:17:11 [loggers.py:335] Engine 000: Avg prompt throughput: 39323.2 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 2.4%
+INFO:     141.61.45.106:56984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56992 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59304 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:57004 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:17:21 [loggers.py:335] Engine 000: Avg prompt throughput: 39320.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 3 reqs, NPU KV cache usage: 1.9%
+INFO:     141.1.26.223:36970 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:47866 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     141.61.45.106:47878 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:17:31 [loggers.py:335] Engine 000: Avg prompt throughput: 39322.8 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 2 reqs, NPU KV cache usage: 1.9%
+INFO:     141.1.26.223:37894 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:17:41 [loggers.py:335] Engine 000: Avg prompt throughput: 39317.9 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.61.45.106:56110 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.61.45.106:56122 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1006035) INFO 12-05 19:17:51 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, NPU KV cache usage: 0.0%
+INFO:     141.1.26.223:38818 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:39746 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46628 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:40664 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:41586 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:42518 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:43444 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45086 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:44362 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:45282 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:46198 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:47116 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57818 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     141.1.26.223:48028 - "GET /metrics HTTP/1.1" 200 OK
